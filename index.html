@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkyRush Aviation</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #071629;
+  color: white;
+  text-align: center;
+}
+
+header {
+  padding: 18px;
+  font-size: 25px;
+  font-weight: bold;
+  color: #ff4545;
+}
+
+.game {
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 15px;
+}
+
+.sky {
+  height: 260px;
+  background: linear-gradient(#164d80, #071629);
+  border-radius: 15px;
+  position: relative;
+  overflow: hidden;
+}
+
+#plane {
+  position: absolute;
+  font-size: 45px;
+  left: 20px;
+  bottom: 25px;
+  transition: none;
+}
+
+#multiplier {
+  font-size: 48px;
+  font-weight: bold;
+  margin-top: 85px;
+}
+
+#message {
+  margin: 15px;
+  color: #ffd166;
+}
+
+button {
+  border: none;
+  padding: 16px 25px;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 8px;
+}
+
+#start {
+  background: #16c784;
+  color: white;
+}
+
+#cashout {
+  background: #ff4545;
+  color: white;
+}
+
+.info {
+  background: #122c46;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>✈ SKYRUSH</header>
+
+<div class="game">
+
+  <div class="info">
+    Balance: <span id="balance">1000</span> points
+  </div>
+
+  <div class="sky">
+    <div id="multiplier">1.00x</div>
+    <div id="plane">✈️</div>
+  </div>
+
+  <div id="message">Ready for takeoff?</div>
+
+  <button id="start" onclick="startGame()">START FLIGHT</button>
+  <button id="cashout" onclick="cashOut()" disabled>CASH OUT</button>
+
+  <div class="info">
+    Bet:
+    <input id="bet" type="number" value="100"
+    min="1" max="1000"
+    style="width:80px;padding:8px">
+    <p>Last result: <span id="last">--</span></p>
+  </div>
+
+</div>
+
+<script>
+let balance = 1000;
+let multiplier = 1;
+let bet = 100;
+let running = false;
+let cashedOut = false;
+let timer;
+let startTime;
+let crashAt;
+
+const plane = document.getElementById("plane");
+const display = document.getElementById("multiplier");
+const message = document.getElementById("message");
+
+function updateBalance() {
+  document.getElementById("balance").textContent = balance;
+}
+
+function startGame() {
+  if (running) return;
+
+  bet = Number(document.getElementById("bet").value);
+
+  if (!Number.isInteger(bet) || bet < 1 || bet > balance) {
+    message.textContent = "Enter a valid bet!";
+    return;
+  }
+
+  balance -= bet;
+  updateBalance();
+
+  multiplier = 1;
+  cashedOut = false;
+  running = true;
+
+  // Random crash point for this demo
+  crashAt = 1 + Math.random() * 5;
+
+  startTime = Date.now();
+
+  plane.style.left = "20px";
+  plane.style.bottom = "25px";
+
+  message.textContent = "The plane is flying!";
+  document.getElementById("start").disabled = true;
+  document.getElementById("cashout").disabled = false;
+
+  timer = setInterval(updateGame, 50);
+}
+
+function updateGame() {
+  let elapsed = (Date.now() - startTime) / 1000;
+
+  multiplier = 1 + elapsed * 0.35;
+
+  display.textContent = multiplier.toFixed(2) + "x";
+
+  plane.style.left =
+    Math.min(75, 5 + elapsed * 8) + "%";
+
+  plane.style.bottom =
+    Math.min(80, 10 + elapsed * 7) + "%";
+
+  if (multiplier >= crashAt) {
+    crash();
+  }
+}
+
+function cashOut() {
+  if (!running || cashedOut) return;
+
+  cashedOut = true;
+  running = false;
+
+  clearInterval(timer);
+
+  let winnings = Math.floor(bet * multiplier);
+
+  balance += winnings;
+  updateBalance();
+
+  message.textContent =
+    "Cashed out at " + multiplier.toFixed(2) + "x!";
+
+  document.getElementById("last").textContent =
+    multiplier.toFixed(2) + "x";
+
+  finishButtons();
+}
+
+function crash() {
+  running = false;
+  clearInterval(timer);
+
+  display.textContent = "CRASH!";
+  message.textContent = cashedOut
+    ? "Flight ended."
+    : "The plane has flown away!";
+
+  document.getElementById("last").textContent =
+    crashAt.toFixed(2) + "x";
+
+  finishButtons();
+}
+
+function finishButtons() {
+  document.getElementById("start").disabled = false;
+  document.getElementById("cashout").disabled = true;
+}
+</script>
+
+</body>
+</html>
