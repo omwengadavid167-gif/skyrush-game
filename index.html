@@ -3,318 +3,274 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SkyRush Aviation</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyRush Bet</title>
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: #071629;
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
-}
-
-header {
-  padding: 22px;
-  font-size: 28px;
-  font-weight: bold;
-  color: #35d6ff;
-}
-
-.game {
-  max-width: 500px;
-  margin: 15px auto;
-  padding: 15px;
-}
-
-.screen {
-  height: 300px;
-  background: linear-gradient(#092b55, #176b9c);
-  border-radius: 18px;
-  position: relative;
-  overflow: hidden;
-  border: 2px solid #35d6ff;
-}
-
-.multiplier {
-  padding-top: 65px;
-  font-size: 55px;
-  font-weight: bold;
-}
-
-.plane {
-  position: absolute;
-  font-size: 55px;
-  bottom: 35px;
-  left: 10px;
-  transition: transform 0.1s;
-}
-
-.cloud {
-  position: absolute;
-  font-size: 35px;
-  animation: clouds 12s linear infinite;
-}
-
-.cloud.one {
-  top: 35px;
-}
-
-.cloud.two {
-  top: 150px;
-  animation-delay: 4s;
-}
-
-@keyframes clouds {
-  from { left: 110%; }
-  to { left: -100px; }
-}
-
-.info {
-  display: flex;
-  justify-content: space-around;
-  margin: 20px 0;
-  background: #102b48;
-  padding: 17px;
-  border-radius: 12px;
-}
-
-.info div {
-  font-size: 14px;
-}
-
-.info strong {
-  display: block;
-  color: #35d6ff;
-  font-size: 22px;
-  margin-top: 8px;
-}
-
-button {
-  border: none;
-  border-radius: 10px;
-  padding: 16px;
-  width: 45%;
-  margin: 5px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.start {
-  background: #00d68f;
-  color: #001b16;
-}
-
-.land {
-  background: #ffb52e;
-  color: #201300;
-}
-
-button:disabled {
-  opacity: 0.4;
-}
-
-.status {
-  margin: 15px;
-  color: #b5d9f5;
-}
-
-.history {
-  margin-top: 25px;
-  background: #102b48;
-  padding: 15px;
-  border-radius: 12px;
-}
-
-footer {
-  padding: 25px;
-  color: #8ba6c1;
-  font-size: 12px;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#0b1729;color:#f5f8fc;font-family:Arial,sans-serif;padding-bottom:85px}
+button{cursor:pointer;font-weight:bold}
+.top{background:#08ce91;color:#042b20;padding:13px 16px;display:flex;justify-content:space-between;font-size:13px;font-weight:bold}
+nav{background:#101f34;padding:14px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+.logo{font-size:23px;font-weight:900;color:#08d69b}
+.balance{background:#1c304a;padding:12px;border-radius:25px;flex:1;font-weight:bold}
+.deposit{background:#08d69b;color:#05251c;border:0;border-radius:25px;padding:12px}
+.circle{background:#20344c;border:0;color:white;border-radius:12px;padding:12px;font-size:18px}
+main{padding:13px;max-width:700px;margin:auto}
+.categories,.sports,.bottom{display:flex;gap:9px;overflow-x:auto;scrollbar-width:none}
+.categories{margin:15px 0}
+.chip{white-space:nowrap;background:#192b40;color:white;border:1px solid transparent;border-radius:25px;padding:12px 16px}
+.chip.active{border-color:#08d69b;color:#08d69b}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0}
+.game{background:#172b42;border-radius:15px;padding:12px 4px;text-align:center;min-height:105px;display:flex;flex-direction:column;justify-content:center;gap:9px}
+.game .emoji{font-size:35px}
+.game strong{font-size:13px}
+.section-title{font-size:18px;margin:23px 0 12px}
+.shortcuts{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.shortcut{background:#192d43;padding:13px;border-radius:10px;white-space:nowrap;font-weight:bold}
+.card{background:#192b40;border:1px solid #34465b;border-radius:16px;padding:15px;margin:12px 0}
+.card-head{display:flex;justify-content:space-between;align-items:center}
+.green{color:#08d69b}
+.muted{color:#9bacc0;font-size:13px}
+.match{background:#21364c;border-radius:12px;padding:14px;margin-top:10px}
+.teams{display:flex;justify-content:space-between;align-items:center;font-weight:bold;margin:12px 0}
+.prediction{background:#28455b;color:white;border:1px solid #3a5870;border-radius:7px;padding:10px;flex:1}
+.prediction.selected{background:#08d69b;color:#06251c}
+.row{display:flex;gap:7px}
+.feature{background:linear-gradient(120deg,#124b4c,#16334b);border-radius:14px;padding:18px;margin-top:14px}
+.big{font-size:42px;font-weight:bold;color:#08d69b;text-align:center;padding:15px}
+.action{background:#08d69b;color:#06251c;border:0;border-radius:9px;padding:13px;width:100%}
+.bottom{position:fixed;bottom:0;left:0;width:100%;background:#101f34;justify-content:space-around;padding:12px 3px calc(12px + env(safe-area-inset-bottom));z-index:10}
+.bottom button{background:none;border:0;color:#9baec1;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.bottom button.active{color:#08d69b}
+.bottom span{font-size:21px}
+.page{display:none}
+.page.active{display:block}
+footer{text-align:center;color:#71869d;padding:20px;font-size:11px}
 </style>
 </head>
-
 <body>
 
-<header>✈ SKYRUSH</header>
-
-<div class="game">
-
-  <div class="screen">
-
-    <div class="cloud one">☁️</div>
-    <div class="cloud two">☁️</div>
-
-    <div class="multiplier" id="multiplier">
-      1.00x
-    </div>
-
-    <div class="plane" id="plane">
-      ✈️
-    </div>
-
-  </div>
-
-  <div class="info">
-
-    <div>
-      GAME POINTS
-      <strong id="points">1000</strong>
-    </div>
-
-    <div>
-      BEST FLIGHT
-      <strong id="best">1.00x</strong>
-    </div>
-
-  </div>
-
-  <button class="start" id="start" onclick="startGame()">
-    START FLIGHT
-  </button>
-
-  <button class="land" id="land" onclick="landPlane()" disabled>
-    LAND PLANE
-  </button>
-
-  <div class="status" id="status">
-    Ready for takeoff?
-  </div>
-
-  <div class="history">
-    <h3>FLIGHT HISTORY</h3>
-    <div id="history">No flights yet</div>
-  </div>
-
+<div class="top">
+<span>Welcome to SkyRush Bet</span>
+<span>DEMO PLATFORM</span>
 </div>
 
-<footer>
-  SKYRUSH AVIATION © 2026
-  <br><br>
-  Arcade game • Virtual points only
-</footer>
+<nav>
+<div class="logo">✈ SR</div>
+<div class="balance">KES 10,000</div>
+<button class="deposit" onclick="notice()">Credits</button>
+<button class="circle" onclick="notice()">⌕</button>
+<button class="circle" onclick="notice()">☼</button>
+</nav>
+
+<main>
+
+<div id="home" class="page active">
+<div class="categories">
+<button class="chip active">✈ Crash 54</button>
+<button class="chip">New 56</button>
+<button class="chip">Virtuals</button>
+<button class="chip">Games</button>
+<button class="chip">Live Games</button>
+</div>
+
+<div class="games">
+<div class="game" onclick="openPage('flight')">
+<div class="emoji">✈️</div><strong>SkyRush</strong>
+</div>
+<div class="game" onclick="openPage('flight')">
+<div class="emoji">🛩️</div><strong>Sky Flight</strong>
+</div>
+<div class="game" onclick="openPage('flight')">
+<div class="emoji">🚀</div><strong>Rocket Run</strong>
+</div>
+</div>
+
+<div class="shortcuts">
+<div class="shortcut">♨ Top Picks</div>
+<div class="shortcut">▦ Today</div>
+<div class="shortcut">🏆 Tournaments</div>
+</div>
+
+<h3 class="section-title">🔥 Featured games</h3>
+
+<div class="card" onclick="openPage('flight')">
+<div class="card-head">
+<strong class="green">✈ SKYRUSH FLIGHT</strong>
+<span class="muted">ARCADE</span>
+</div>
+<div class="big">1.00x</div>
+<p class="muted">Fly your aircraft and complete your flight challenge.</p>
+<button class="action">PLAY DEMO</button>
+</div>
+
+<h3 class="section-title">⚽ Football centre</h3>
+
+<div class="card">
+<div class="card-head">
+<strong>Championship matches</strong>
+<span class="green">QUIZ</span>
+</div>
+<div class="match">
+<div class="muted">Football knowledge challenge</div>
+<div class="teams"><span>Arsenal</span><span>VS</span><span>Chelsea</span></div>
+<div class="row">
+<button class="prediction" onclick="choose(this)">Arsenal</button>
+<button class="prediction" onclick="choose(this)">Draw</button>
+<button class="prediction" onclick="choose(this)">Chelsea</button>
+</div>
+</div>
+<div class="match">
+<div class="muted">Football knowledge challenge</div>
+<div class="teams"><span>Real Madrid</span><span>VS</span><span>Barcelona</span></div>
+<div class="row">
+<button class="prediction" onclick="choose(this)">Madrid</button>
+<button class="prediction" onclick="choose(this)">Draw</button>
+<button class="prediction" onclick="choose(this)">Barcelona</button>
+</div>
+</div>
+<p class="muted">Practice predictions only. No stakes or prizes.</p>
+</div>
+
+<h3 class="section-title">🎮 Entertainment</h3>
+<div class="games">
+<div class="game"><div class="emoji">🧩</div><strong>Puzzle</strong></div>
+<div class="game"><div class="emoji">🏆</div><strong>Challenges</strong></div>
+<div class="game"><div class="emoji">🎯</div><strong>Target Game</strong></div>
+</div>
+</div>
+
+<div id="flight" class="page">
+<h2>✈ SkyRush Flight</h2>
+<div class="card">
+<div class="big" id="multiplier">1.00x</div>
+<div style="font-size:65px;text-align:center" id="plane">✈️</div>
+<p id="flightStatus" class="muted" style="text-align:center">Ready for takeoff</p>
+</div>
+<div class="card">
+<p>Virtual credits: <strong id="credits">10,000</strong></p>
+<button class="action" id="start" onclick="startFlight()">START FLIGHT</button>
+<br><br>
+<button class="action" id="land" onclick="landFlight()" disabled>COMPLETE FLIGHT</button>
+</div>
+<div class="card">
+<strong>Flight history</strong>
+<div id="history" class="muted">No completed flights</div>
+</div>
+</div>
+
+<div id="historyPage" class="page">
+<h2>Game history</h2>
+<div class="card">
+<h3>Recent activity</h3>
+<div id="activities" class="muted">No activity yet</div>
+</div>
+</div>
+
+<div id="casino" class="page">
+<h2>Entertainment centre</h2>
+<div class="games">
+<div class="game">🎯<strong>Target</strong></div>
+<div class="game">🧩<strong>Puzzle</strong></div>
+<div class="game">🏆<strong>Challenges</strong></div>
+</div>
+</div>
+
+<div id="profile" class="page">
+<h2>My profile</h2>
+<div class="card">
+<div style="font-size:45px">👤</div>
+<h3 id="playerName">Guest Player</h3>
+<input id="name" placeholder="Enter player name" style="width:100%;padding:12px;background:#20364d;color:white;border:0;border-radius:8px">
+<br><br>
+<button class="action" onclick="saveName()">SAVE PROFILE</button>
+</div>
+<div class="card">
+<h3>Virtual wallet</h3>
+<div class="big" id="profileCredits">10,000</div>
+<p class="muted">Demo credits only. No monetary value.</p>
+</div>
+</div>
+
+</main>
+
+<footer>SKYRUSH BET © 2026<br>Virtual entertainment demo only</footer>
+
+<div class="bottom">
+<button class="active" onclick="openPage('home',this)"><span>⌂</span>Home</button>
+<button onclick="openPage('flight',this)"><span>✈</span>Games</button>
+<button onclick="openPage('historyPage',this)"><span>◷</span>History</button>
+<button onclick="openPage('casino',this)"><span>♧</span>Casino</button>
+<button onclick="openPage('profile',this)"><span>♙</span>Profile</button>
+</div>
 
 <script>
+let credits=10000;
+let playing=false;
+let multiplier=1;
+let timer=null;
+let started=0;
 
-let points = 1000;
-let multiplier = 1;
-let best = 1;
-let playing = false;
-let timer = null;
-let flightStart = 0;
-
-const multiplierDisplay =
-  document.getElementById("multiplier");
-
-const plane =
-  document.getElementById("plane");
-
-const statusDisplay =
-  document.getElementById("status");
-
-const pointsDisplay =
-  document.getElementById("points");
-
-const startButton =
-  document.getElementById("start");
-
-const landButton =
-  document.getElementById("land");
-
-function startGame() {
-
-  if (playing) return;
-
-  playing = true;
-  multiplier = 1;
-  flightStart = Date.now();
-
-  multiplierDisplay.textContent = "1.00x";
-
-  statusDisplay.textContent = "Aircraft taking off!";
-
-  startButton.disabled = true;
-  landButton.disabled = false;
-
-  plane.style.transform = "translate(0,0)";
-
-  timer = setInterval(() => {
-
-    let elapsed = (Date.now() - flightStart) / 1000;
-
-    multiplier = 1 + elapsed * 0.15;
-
-    multiplierDisplay.textContent =
-      multiplier.toFixed(2) + "x";
-
-    plane.style.transform =
-      `translate(${Math.min(elapsed * 12, 300)}px, -${Math.min(elapsed * 5, 120)}px)`;
-
-    statusDisplay.textContent =
-      "Flying at " + multiplier.toFixed(2) + "x";
-
-  }, 100);
-
+function openPage(id,button){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));
+if(button)button.classList.add('active');
 }
 
-function landPlane() {
-
-  if (!playing) return;
-
-  clearInterval(timer);
-  playing = false;
-
-  let score = Math.floor(multiplier * 100);
-
-  points += score;
-
-  if (multiplier > best) {
-    best = multiplier;
-  }
-
-  pointsDisplay.textContent = points;
-  document.getElementById("best").textContent =
-    best.toFixed(2) + "x";
-
-  multiplierDisplay.textContent =
-    multiplier.toFixed(2) + "x";
-
-  statusDisplay.textContent =
-    "Safe landing! You earned " + score + " points.";
-
-  startButton.disabled = false;
-  landButton.disabled = true;
-
-  plane.style.transform = "translate(0,0)";
-
-  addHistory(multiplier, score);
-
+function choose(button){
+button.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('selected'));
+button.classList.add('selected');
 }
 
-function addHistory(value, score) {
-
-  const history = document.getElementById("history");
-
-  if (history.textContent === "No flights yet") {
-    history.textContent = "";
-  }
-
-  const item = document.createElement("p");
-
-  item.textContent =
-    value.toFixed(2) + "x — " + score + " points";
-
-  history.prepend(item);
-
+function updateCredits(){
+document.querySelector('.balance').textContent='KES '+credits.toLocaleString()+' credits';
+document.getElementById('credits').textContent=credits.toLocaleString();
+document.getElementById('profileCredits').textContent=credits.toLocaleString();
 }
 
+function startFlight(){
+if(playing)return;
+playing=true;
+multiplier=1;
+started=Date.now();
+document.getElementById('start').disabled=true;
+document.getElementById('land').disabled=false;
+document.getElementById('flightStatus').textContent='Aircraft in flight!';
+timer=setInterval(()=>{
+multiplier=1+(Date.now()-started)/10000;
+document.getElementById('multiplier').textContent=multiplier.toFixed(2)+'x';
+document.getElementById('plane').style.transform='translateY(-'+Math.min(multiplier*12,100)+'px)';
+},100);
+}
+
+function landFlight(){
+if(!playing)return;
+clearInterval(timer);
+playing=false;
+let earned=Math.floor(multiplier*100);
+credits+=earned;
+updateCredits();
+let record=multiplier.toFixed(2)+'x — '+earned+' credits';
+document.getElementById('history').textContent=record;
+document.getElementById('activities').textContent=record;
+document.getElementById('flightStatus').textContent='Flight completed!';
+document.getElementById('start').disabled=false;
+document.getElementById('land').disabled=true;
+document.getElementById('plane').style.transform='none';
+}
+
+function saveName(){
+let name=document.getElementById('name').value.trim();
+if(!name)return;
+document.getElementById('playerName').textContent=name;
+}
+
+function notice(){
+alert('This is a demo platform. No real-money transactions are available.');
+}
+
+updateCredits();
 </script>
-
 </body>
 </html>
